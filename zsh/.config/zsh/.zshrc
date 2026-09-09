@@ -167,21 +167,26 @@ k9s() {
 }
 
 # Posting (HTTP TUI) launcher.
-# `posting`            -> opens the hive-posting-collections repo
-# `posting <dir>`      -> opens another collection repo
-# In both cases posting.env (committed) and secrets.env (gitignored) are auto-loaded.
+# `posting`                -> hive collection, local env
+# `posting <env>`          -> hive collection for that env (local|staging|production|development):
+#                             layers posting.env + envs/<env>.env + secrets/<env>.env and
+#                             fetches a fresh token per env (client-credentials). Runs from anywhere.
 # Real subcommands (import/locate/sponsors/--help) are passed straight through.
 posting() {
     case "$1" in
         import|locate|sponsors|--help|-h) command posting "$@"; return ;;
+        rsp)
+            # RSP direct (mTLS). The client cert is read at launch and can't be
+            # switched via Ctrl+P, so pick the node here.
+            # usage: posting rsp [production-ldn|production-ams|staging-ldn|staging-ams]
+            local node="${2:-production-ldn}"
+            ( cd "$HOME/projects/prognet/hive-posting-collections" && command posting default -c . -e "envs/rsp-${node}.env" )
+            return
+            ;;
     esac
-    local collection="$HOME/projects/prognet/hive-posting-collections"
-    # a non-flag first arg overrides the collection dir
-    if [ -n "$1" ] && [ "${1#-}" = "$1" ]; then collection="$1"; shift; fi
-    local -a env_args
-    [ -f "$collection/posting.env" ] && env_args+=(-e "$collection/posting.env")
-    [ -f "$collection/secrets.env" ] && env_args+=(-e "$collection/secrets.env")
-    command posting default -c "$collection" "${env_args[@]}" "$@"
+    # cd into the collection (subshell) so Ctrl+P -> "environment: Load env file"
+    # roots its picker at envs/. Switch env in-app; token auto-fetches per env.
+    ( cd "$HOME/projects/prognet/hive-posting-collections" && command posting default -c . "$@" )
 }
 
 # jj (jujutsu) completions

@@ -12,6 +12,11 @@ program = "nvim"
 merge-args = ["$output"]
 merge-tool-edits-conflict-markers = true
 
+[merge-tools.mergiraf]
+program = "mergiraf"
+merge-args = ["merge", "$base", "$left", "$right", "-o", "$output"]
+merge-conflict-exit-codes = [1]
+
 [aliases]
 hdiff = ["diff", "--config=ui.pager=[\"hunk\",\"pager\"]"]
 hshow = ["show", "--config=ui.pager=[\"hunk\",\"pager\"]"]

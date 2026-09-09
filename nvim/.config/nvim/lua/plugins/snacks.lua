@@ -72,7 +72,28 @@ return {
 		indent = {
 			animate = { enabled = false },
 		},
-		lazygit = { enabled = true },
+		lazygit = {
+			enabled = true,
+			-- generate the lazygit theme from the active Neovim colorscheme (everforest)
+			configure = true,
+			theme = {
+				[241] = { fg = "Special" },
+				activeBorderColor = { fg = "MatchParen", bold = true },
+				cherryPickedCommitBgColor = { fg = "Identifier" },
+				cherryPickedCommitFgColor = { fg = "Function" },
+				defaultFgColor = { fg = "Normal" },
+				inactiveBorderColor = { fg = "FloatBorder" },
+				optionsTextColor = { fg = "Function" },
+				searchingActiveBorderColor = { fg = "MatchParen", bold = true },
+				selectedLineBgColor = { bg = "Visual" },
+				unstagedChangesColor = { fg = "DiagnosticError" },
+			},
+			-- use the darkened everforest Normal bg (#1a2024) instead of NormalFloat
+			win = {
+				style = "lazygit",
+				wo = { winhighlight = "NormalFloat:Normal,FloatBorder:Normal,FloatTitle:Normal" },
+			},
+		},
 		gitbrowser = { enabled = true },
 		input = { enabled = true },
 		notifier = { enabled = true },
