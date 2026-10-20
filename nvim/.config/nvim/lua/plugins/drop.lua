@@ -1,9 +1,10 @@
 return {
 	"folke/drop.nvim",
+	enabled = false,
 	opts = {
 		theme = "matrix",
 		filetypes = { "dashboard", "snacks_dashboard" },
-		screensaver = 1000 * 60 * 2,
+		screensaver = 0 * 60 * 2,
 		max = 500,
 	}
 }

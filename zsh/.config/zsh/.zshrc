@@ -26,6 +26,8 @@ export ZSH="$HOME/.oh-my-zsh"
 export GOPATH=$HOME/go
 export PATH=$PATH:$GOPATH/bin
 export PATH=$HOME/bin:/usr/local/bin:$PATH
+# Obsidian CLI (its installer writes ~/.zprofile, which ZDOTDIR makes zsh skip)
+export PATH="$PATH:/Applications/Obsidian.app/Contents/MacOS"
 
 autoload -U compinit; compinit
 if [ -f ~/projects/fzf-tab/fzf-tab.plugin.zsh ]; then
