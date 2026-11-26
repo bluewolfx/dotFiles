@@ -47,6 +47,7 @@ stow -d "$HOME" -D */
 - `karabiner` - Karabiner-Elements keyboard customization (macOS)
 - `kitty` - Kitty terminal emulator
 - `nvim` - Neovim text editor
+- `omniwm` - OmniWM tiling window manager (macOS)
 - `wezterm` - WezTerm terminal emulator
 - `zsh` - Zsh shell configuration
 - `powershell` - PowerShell profile and configuration
@@ -65,6 +66,7 @@ stow -d "$HOME" -D */
 - [Homebrew](https://brew.sh/) (for the `brew` directory/Brewfile)
 - [PowerShell](https://github.com/PowerShell/PowerShell) (for the `powershell` directory)
 - [tmux](https://github.com/tmux/tmux) (for the `tmux` directory)
+- [OmniWM](https://github.com/BarutSRB/OmniWM) (for the `omniwm` directory, macOS only)
 
 ### Homebrew bundle
 

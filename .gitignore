@@ -46,3 +46,5 @@ kube/.kube/config-files/truphone.yml
 .aws/credentials
 
 .jj/
+
+omniwm/.config/omniwm/settings.toml.*
